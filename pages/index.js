@@ -24,7 +24,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
-import Navbar from "@/components/navbar"
+import Navbar from "@/components/Navbar"
 
 const Home = () => {
   return (
@@ -44,6 +44,7 @@ const Home = () => {
             </DialogDescription>
           </DialogHeader>
         </DialogContent>
+
       </Dialog>
 
       <AlertDialog>
