@@ -1,4 +1,6 @@
+"use client"
 import React from 'react'
+import { useState } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -28,8 +30,11 @@ import Navbar from "@/components/Navbar"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Terminal } from 'lucide-react'
 
 const Home = () => {
+  const [showAlert, setshowAlert] = useState(false)
   return (
     <div className='flex flex-col gap-6 items-center justify-start h-screen p-10'>
       <Navbar />
@@ -75,11 +80,21 @@ const Home = () => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Confirm</AlertDialogAction>
+            <AlertDialogAction onClick={() => setshowAlert(true)}>Confirm </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
+      {showAlert && (
+        <Alert variant="destructive">
+        <Terminal />
+        <AlertTitle>Error</AlertTitle>
+        <AlertDescription>
+          Something went wrong!
+        </AlertDescription>
+      </Alert>
+      )}
+      
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="secondary">Hover me</Button>
